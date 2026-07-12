@@ -1,14 +1,6 @@
 # TALRanker: Tool-Adaptive LLM Reranker
 
-Official code for the AAAI 2027 paper **"Tool-Adaptive LLM Reranker"**.
-<br>
-
-TALRanker formulates pointwise relevance scoring as an **agentic Markov Decision Process (MDP)**, where the LLM reranker learns to **autonomously decide** whether to invoke external search tools on each query-document pair:
-
-- **Confident** → directly outputs a relevance score, minimizing latency.
-- **Uncertain** → triggers a web search, gathers evidence, then scores—avoiding factual hallucinations.
-
-TALRanker achieves **state-of-the-art NDCG@10 on BEIR (46.3) and BRIGHT (29.7)** while maintaining **near-direct-scoring throughput**, effectively resolving the precision–efficiency trade-off in LLM-based reranking.
+Generative Large Language Models (LLMs) have revolutionized information retrieval, yet their strictly parametric nature frequently leads to severe factual hallucinations when confronted with complex queries beyond their epistemic boundaries. While external tool-calling can mitigate this, indiscriminately invoking search tools for every document during reranking incurs prohibitive latency overheads, creating an intractable accuracy-efficiency dilemma. To address this challenge, we propose TALRanker, a novel framework that formalizes pointwise relevance scoring as an agentic Markov decision process. We optimize it via a two-stage training paradigm. An initial warm-up utilizes a language-preserving hybrid loss to prevent the catastrophic forgetting of native generative capacities. Subsequently, an asymmetric cost-aware reward equipped in reinforcement learning forces the policy to autonomously bypass tools for maximum efficiency when confident, while selectively retrieving external evidence to avert severe hallucination penalties when uncertain. Extensive evaluations demonstrate that TALRanker achieves state-of-the-art performance across standard and reasoning-intensive retrieval benchmarks, matching throughput with pointwise rerankers while outperforming parameter-heavy reasoning models.
 
 <details>
 <summary><b>Directory Structure</b></summary>
