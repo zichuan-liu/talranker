@@ -2,7 +2,16 @@
 
 Generative Large Language Models (LLMs) have revolutionized information retrieval, yet their strictly parametric nature frequently leads to severe factual hallucinations when confronted with complex queries beyond their epistemic boundaries. While external tool-calling can mitigate this, indiscriminately invoking search tools for every document during reranking incurs prohibitive latency overheads, creating an intractable accuracy-efficiency dilemma. To address this challenge, we propose TALRanker, a novel framework that formalizes pointwise relevance scoring as an agentic Markov decision process. We optimize it via a two-stage training paradigm. An initial warm-up utilizes a language-preserving hybrid loss to prevent the catastrophic forgetting of native generative capacities. Subsequently, an asymmetric cost-aware reward in reinforcement learning forces the policy to autonomously bypass tools for maximum efficiency when confident, while selectively retrieving external evidence to avert severe hallucination penalties when uncertain. Extensive evaluations demonstrate that TALRanker achieves state-of-the-art performance across standard and reasoning-intensive retrieval benchmarks, matching throughput with pointwise rerankers while outperforming parameter-heavy reasoning models.
 
+<p align="center">
+  <a href="assets/intro_efficiency_vs_ndcg.pdf">
+    <img src="assets/intro_efficiency_vs_ndcg.png" alt="Reranking efficiency and accuracy comparison: NDCG@10 versus throughput in queries per hour across model sizes." width="800">
+  </a>
+</p>
 
+<p align="center">
+  <em>Efficiency-accuracy trade-off across rerankers and model sizes. Higher throughput and NDCG@10 are better.</em>
+  <a href="assets/intro_efficiency_vs_ndcg.pdf">View PDF</a>
+</p>
 
 <details>
 <summary><b>Directory Structure</b></summary>
