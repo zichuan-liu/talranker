@@ -4,7 +4,7 @@ Generative Large Language Models (LLMs) have revolutionized information retrieva
 
 <p align="center">
   <a href="assets/intro_efficiency_vs_ndcg.pdf">
-    <img src="assets/intro_efficiency_vs_ndcg.png" alt="Reranking efficiency and accuracy comparison: NDCG@10 versus throughput in queries per hour across model sizes." width="700">
+    <img src="assets/intro_efficiency_vs_ndcg.png" alt="Reranking efficiency and accuracy comparison: NDCG@10 versus throughput in queries per hour across model sizes." width="500">
   </a>
 </p>
 
